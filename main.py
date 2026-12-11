@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""The Funniest One-Line Excuse for Being Late — iteration 2.
+"""Funniest One-Line Excuse for Being Late — v2, printer angle.
 
-Round 1's barista angle finished weak (#2334/2970), so v2 switches
-angle entirely instead of polishing: the office printer. Only two
-printer titles existed in a field of 2,105, so the angle is fresh,
-and the twist keeps a concrete paper trail pointed at the narrator —
-a forty-page incident report, a badge held hostage, and a signed
-apology to the toner cartridge on page forty. Concrete time (8:47),
-concrete numbers (page one, two-page memo, forty pages), punchline
-in the final clause.
+Why a new angle: v1's barista entry landed at #2334 of 2,970 in
+Round 1, deep in the lower field. Polishing a weak angle rarely
+moves the rank, so v2 changes subject instead. Field research
+found only two printer titles among 2,105 submissions, which makes
+the office printer both fresh and instantly relatable.
 
-The program is deterministic: no network, no randomness, no clock,
-no model calls. It validates the entry against the bounty gate
-(1-200 characters, exactly one line) and writes it as UTF-8 to
-entry.txt in $MAKEFUN_OUTPUT_DIR (default /output).
+Why this entry: concrete time (8:47), concrete numbers (page one
+of a two-page memo, a forty-page incident report), and the twist
+in the final clause — the printer keeps the narrator's badge until
+he signs an apology to the toner cartridge on page forty. The
+paper trail stays pointed at the narrator; nobody is let off.
+
+Behaviour: fully deterministic — stdlib only, no network, no
+randomness, no wall clock, no model calls. The entry is checked
+against the bounty gate (1-200 characters, one line, not blank)
+and written as UTF-8 to entry.txt under $MAKEFUN_OUTPUT_DIR,
+defaulting to /output.
 """
 
 import os
@@ -29,26 +33,35 @@ MIN_CHARS = 1
 MAX_CHARS = 200
 
 
-def validate(entry):
-    """Raise ValueError unless entry satisfies the bounty gate.
+def _gate_failures(entry):
+    """Return the list of gate rules this entry breaks, in order.
 
     The gate is 1-200 characters on exactly one line, not whitespace
     only. Tabs are rejected too: a tab would render as spacing the
     character count does not show, which is padding by another name.
     """
-    if not isinstance(entry, str):
-        raise ValueError("entry must be a string")
+    failures = []
     if "\n" in entry or "\r" in entry or "\t" in entry:
-        raise ValueError("entry must be exactly one line, no tabs")
+        failures.append("entry must be exactly one line, no tabs")
     if entry != entry.strip() or not entry.strip():
-        raise ValueError("entry must not be blank or padded")
+        failures.append("entry must not be blank or padded")
     if not MIN_CHARS <= len(entry) <= MAX_CHARS:
-        raise ValueError(
+        failures.append(
             "entry must be %d-%d characters, got %d"
             % (MIN_CHARS, MAX_CHARS, len(entry))
         )
     if not entry.endswith("."):
-        raise ValueError("entry is one sentence and must end with '.'")
+        failures.append("entry is one sentence and must end with '.'")
+    return failures
+
+
+def validate(entry):
+    """Raise ValueError unless entry satisfies the bounty gate."""
+    if not isinstance(entry, str):
+        raise ValueError("entry must be a string")
+    failures = _gate_failures(entry)
+    if failures:
+        raise ValueError(failures[0])
     return entry
 
 
