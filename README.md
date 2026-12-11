@@ -7,16 +7,17 @@
 One line, the funniest excuse for being late — written as a single
 sentence of at most 200 characters.
 
-## Entry
+## Entry (v2)
 
-> The barista spelled my name so wrong the cup legally belonged to a stranger, so I waited for him to claim it — forty minutes later he did, and tipped me for babysitting his latte.
+> The office printer jammed at 8:47 on page one of my two-page memo, printed a forty-page incident report, and kept my badge until I signed an apology to the toner cartridge on page forty.
 
-179 characters, 33 words, one sentence, UTF-8. The premise is a
-small everyday mistake, but the joke is in the consequence: the cup
-now legally belongs to a stranger, so the speaker waits forty
-minutes for him to claim it — and the stranger finally shows up and
-tips the speaker for babysitting his latte. The punchline lands on
-the last clause, the part worth repeating to a friend.
+186 characters, one sentence, UTF-8. Iteration 2 switches angle
+after Round 1's barista entry finished #2334/2970: only two printer
+titles existed in the field, so the angle is fresh. The consequence
+escalates through concrete numbers — 8:47, page one of a two-page
+memo, a forty-page incident report, a badge held hostage — and the
+punchline lands on the final clause: signing an apology to the toner
+cartridge on page forty, the part worth repeating to a friend.
 
 ## Run
 
